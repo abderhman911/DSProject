@@ -1,5 +1,6 @@
 package DSProject.src.main.java.com.mycompany.ds_project;
 
+// شكل نود مختلفه بنسخدمه جوا كلاس الكارت
 public class CartNode {
 
     int productId;

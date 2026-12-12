@@ -1,3 +1,4 @@
+package DSProject. src.main. java. com. mycompany .ds_project;
 
 public class ECommerceStore {
 
@@ -12,10 +13,7 @@ public class ECommerceStore {
     private int processedOrdersCount;
     private int totalRevenue;
 
-    /**
-     * Instantiates all five data structure modules and initializes ID sequences
-     * and admin dashboard metrics.
-     */
+    //constructor
     public ECommerceStore() {
         this.catalogBST = new ProductBST();
         this.catalogTable = new ProductHashTable();
@@ -29,14 +27,10 @@ public class ECommerceStore {
         this.totalRevenue = 0;
     }
 
-    // ==================== Admin Operations ====================
+    //Admin Operations
 
-    /**
-     * Validates inputs, creates a new Product with an auto-generated ID,
-     * and inserts it into both the BST and the hash table.
-     *
-     * @return the created Product, or null if validation fails
-     */
+    @return the created Product, or null if validation fails
+    
     public Product addProduct(String name, String category, int price, int stock) {
         if (name == null || name.trim().isEmpty()) {
             return null;
@@ -54,12 +48,9 @@ public class ECommerceStore {
         return product;
     }
 
-    /**
-     * Removes a product from both catalog structures unless it is currently
-     * in the active shopping cart or a pending order.
-     *
-     * @return true if removed, false if not found or blocked
-     */
+    
+    @return true if removed, false if not found or blocked
+    
     public boolean removeProduct(int productId) {
         Product product = catalogTable.search(productId);
         if (product == null) {
@@ -73,12 +64,9 @@ public class ECommerceStore {
         return catalogTable.remove(productId);
     }
 
-    /**
-     * Updates a product's price while preserving BST ordering by deleting
-     * the old node, updating the price, and reinserting into the BST.
-     *
-     * @return true if updated, false if product not found or price invalid
-     */
+    
+    @return true if updated, false if product not found or price invalid
+    
     public boolean updatePrice(int productId, int newPrice) {
         if (newPrice <= 0) {
             return false;
@@ -94,11 +82,9 @@ public class ECommerceStore {
         return true;
     }
 
-    /**
-     * Updates a product's stock on the shared Product reference.
-     *
-     * @return true if updated, false if product not found or stock is negative
-     */
+    
+    @return true if updated, false if product not found or stock is negative
+    
     public boolean updateStock(int productId, int newStock) {
         if (newStock < 0) {
             return false;
@@ -112,12 +98,8 @@ public class ECommerceStore {
         return true;
     }
 
-    /**
-     * Dequeues the next pending order, prints its receipt, and updates
-     * dashboard metrics (stock was already deducted at checkout).
-     *
-     * @return the processed Order, or null if the queue is empty
-     */
+    @return the processed Order, or null if the queue is empty
+    
     public Order processNextOrder() {
         if (pendingOrders.isEmpty()) {
             return null;
@@ -133,12 +115,9 @@ public class ECommerceStore {
         return order;
     }
 
-    /**
-     * Displays catalog count, BST height and leaf count, pending queue size,
-     * processed order count, and total revenue.
-     */
+    
     public void displayDashboard() {
-        System.out.println("=== Store Admin Dashboard ===");
+        System.out.println("Store Admin Dashboard");
         System.out.println("Catalog Products   : " + catalogBST.size());
         System.out.println("BST Height (levels): " + catalogBST.height());
         System.out.println("BST Leaf Count     : " + catalogBST.countLeaves());
@@ -147,14 +126,11 @@ public class ECommerceStore {
         System.out.println("Total Revenue      : $" + totalRevenue);
     }
 
-    // ==================== Customer Operations ====================
+    //Customer Operations
 
-    /**
-     * Looks up a product by ID in the hash table; if found, records it in
-     * the recent history stack.
-     *
-     * @return the matching Product, or null if not found
-     */
+    
+    @return the matching Product, or null if not found
+    
     public Product viewProductById(int productId) {
         Product product = catalogTable.search(productId);
         if (product != null) {
@@ -163,12 +139,9 @@ public class ECommerceStore {
         return product;
     }
 
-    /**
-     * Finds a product by ID and adds the requested quantity to the cart
-     * if available stock allows.
-     *
-     * @return true if added, false if not found, invalid quantity, or insufficient stock
-     */
+    
+    @return true if added, false if not found, invalid quantity, or insufficient stock
+    
     public boolean addToCart(int productId, int quantity) {
         if (quantity <= 0) {
             return false;
@@ -180,19 +153,15 @@ public class ECommerceStore {
         return cart.addItem(product, quantity);
     }
 
-    /**
-     * Two-phase atomic checkout:
-     * (1) Validates non-empty cart, queue capacity, product existence, and stock for all items.
-     * (2) Builds Order snapshot, deducts stock, enqueues order, and clears the cart.
-     *
-     * @return the created Order, or null if any validation fails
-     */
+    
+    @return the created Order, or null if any validation fails
+    
     public Order checkout() {
         if (cart.isEmpty() || pendingOrders.isFull()) {
             return null;
         }
 
-        // Phase 1: Validate all cart items before mutating any state
+        // first thing to do : Validate all cart items before mutating any state
         CartNode current = cart.getHead();
         while (current != null) {
             Product product = catalogTable.search(current.productId);
@@ -202,7 +171,7 @@ public class ECommerceStore {
             current = current.next;
         }
 
-        // Phase 2: Build order snapshot, deduct stock, enqueue, and clear cart
+        //sec thing to do : Build order snapshot, deduct stock, enqueue, and clear cart
         Order order = new Order(nextOrderId++, cart.count());
         current = cart.getHead();
         int index = 0;
@@ -218,7 +187,7 @@ public class ECommerceStore {
         return order;
     }
 
-    // ==================== Module Getters ====================
+    // Getters
 
     public ProductBST getCatalogBST() {
         return catalogBST;

@@ -1,8 +1,6 @@
 package DSProject. src.main. java. com. mycompany .ds_project;
 
-/**
- * Fixed-capacity FIFO circular queue holding pending customer orders.
- */
+
 public class OrderQueue {
 
     public static final int CAPACITY = 5;
@@ -12,9 +10,7 @@ public class OrderQueue {
     private int rear;
     private int size;
 
-    /**
-     * Allocates the circular array and initializes queue pointers.
-     */
+    //constructor
     public OrderQueue() {
         queue = new Order[CAPACITY];
         front = 0;
@@ -35,8 +31,6 @@ public class OrderQueue {
     }
 
     /**
-     * Enqueues a pending order at the rear of the circular queue.
-     *
      * @param order the order to enqueue
      * @return true if added, false if the queue is full or order is null
      */
@@ -67,7 +61,6 @@ public class OrderQueue {
     }
 
     /**
-     * Scans active orders in circular order to check if productId is pending.
      *
      * @param productId the product ID to search for
      * @return true if any pending order contains the product, false otherwise

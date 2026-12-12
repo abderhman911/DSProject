@@ -1,9 +1,5 @@
 
 package DSProject. src.main. java. com. mycompany .ds_project;
-/**
- *
- * @author cavo center
- */
 
 public class Order {
 
@@ -64,33 +60,19 @@ public boolean containsProduct(int productId) {
 }
 
 // Print Order Receipt
-public void printReceipt() {
 
-    System.out.println("================================");
-    System.out.println("          ORDER RECEIPT         ");
-    System.out.println("================================");
+public void printReceipt() {
 
     System.out.println("Order ID: " + orderId);
 
-    System.out.println("--------------------------------");
-    System.out.printf("%-20s %-5s %-10s%n",
-                      "Product", "Qty", "Price");
-
-    System.out.println("--------------------------------");
-
     for (int i = 0; i < itemCount; i++) {
-
-        System.out.printf("%-20s %-5d %-10d%n",
-                          itemNames[i],
-                          quantities[i],
-                          unitPrices[i]);
-
-        System.out.println("Subtotal: "
-                + (quantities[i] * unitPrices[i]));
+        System.out.println("Product: " + itemNames[i]);
+        System.out.println("Quantity: " + quantities[i]);
+        System.out.println("Unit Price: " + unitPrices[i]);
+        System.out.println("Subtotal: " + (quantities[i] * unitPrices[i]));
+        System.out.println("------------------------");
     }
 
-    System.out.println("--------------------------------");
     System.out.println("Total Amount: " + totalAmount);
-    System.out.println("================================");
 }
 }

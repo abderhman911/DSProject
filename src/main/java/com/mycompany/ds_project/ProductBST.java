@@ -325,6 +325,7 @@ public class ProductBST {
         System.out.println(current.product);
     }
 
+    //least 
     public Product findMin() {
 
         if (root == null) {
@@ -340,6 +341,7 @@ public class ProductBST {
         return current.product;
     }
 
+    //max
     public Product findMax() {
 
         if (root == null) {
@@ -355,6 +357,8 @@ public class ProductBST {
         return current.product;
     }
 
+
+    //get the height
     public int height() {
         return heightRecursive(root);
     }
@@ -372,6 +376,7 @@ public class ProductBST {
         return 1 + Math.max(leftHeight, rightHeight);
     }
 
+    //get the size
     public int size() {
         return sizeRecursive(root);
     }
@@ -385,6 +390,7 @@ public class ProductBST {
         return 1 + sizeRecursive(current.left) + sizeRecursive(current.right);
     }
 
+    //how many leaves there
     public int countLeaves() {
         return countLeavesRecursive(root);
     }
@@ -403,34 +409,31 @@ public class ProductBST {
                 + countLeavesRecursive(current.right);
     }
 
-    public void display() {
+// print the products
+public void display() {
 
-        if (root == null) {
-            System.out.println("Tree is empty.");
-            return;
-        }
-
-        displayRecursive(root, 0);
+    if (root == null) {
+        System.out.println("Tree is empty.");
+        return;
     }
 
-    private void displayRecursive(BSTNode current, int level) {
+    displayRecursive(root);
+}
 
-        if (current == null) {
-            return;
-        }
+private void displayRecursive(BSTNode current) {
 
-        displayRecursive(current.right, level + 1);
-
-        for (int i = 0; i < level; i++) {
-            System.out.print("    ");
-        }
-
-        System.out.println(
-                current.product.getProductId()
-                + " - " + current.product.getName()
-                + " ($" + current.product.getPrice() + ")"
-        );
-
-        displayRecursive(current.left, level + 1);
+    if (current == null) {
+        return;
     }
+
+    displayRecursive(current.left);
+
+    System.out.println("Product ID: " + current.product.getProductId());
+    System.out.println("Name: " + current.product.getName());
+    System.out.println("Price: $" + current.product.getPrice());
+    System.out.println("------------------------");
+
+    displayRecursive(current.right);
+}
+
 }

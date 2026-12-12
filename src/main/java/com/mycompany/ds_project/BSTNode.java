@@ -1,5 +1,6 @@
 package DSProject.src.main.java.com.mycompany.ds_project;
 
+//دا كلاس العنصر ال بنسختخده جوا ال باينري تري سيرش
 public class BSTNode {
 
     public Product product;
