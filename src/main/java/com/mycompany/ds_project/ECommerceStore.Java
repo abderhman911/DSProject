@@ -30,7 +30,7 @@ public class ECommerceStore {
 
     //Admin Operations
 
-    @return the created Product, or null if validation fails
+    /** @return the created Product, or null if validation fails */
     
     public Product addProduct(String name, String category, int price, int stock) {
         if (name == null || name.trim().isEmpty()) {
@@ -50,7 +50,7 @@ public class ECommerceStore {
     }
 
     
-    @return true if removed, false if not found or blocked
+    /** @return true if removed, false if not found or blocked */
     
     public boolean removeProduct(int productId) {
         Product product = catalogTable.search(productId);
@@ -66,7 +66,7 @@ public class ECommerceStore {
     }
 
     
-    @return true if updated, false if product not found or price invalid
+    /** @return true if updated, false if product not found or price invalid */
     
     public boolean updatePrice(int productId, int newPrice) {
         if (newPrice <= 0) {
@@ -84,7 +84,7 @@ public class ECommerceStore {
     }
 
     
-    @return true if updated, false if product not found or stock is negative
+    /** @return true if updated, false if product not found or stock is negative */
     
     public boolean updateStock(int productId, int newStock) {
         if (newStock < 0) {
@@ -99,7 +99,7 @@ public class ECommerceStore {
         return true;
     }
 
-    @return the processed Order, or null if the queue is empty
+    /** @return the processed Order, or null if the queue is empty */
     
     public Order processNextOrder() {
         if (pendingOrders.isEmpty()) {
@@ -130,7 +130,7 @@ public class ECommerceStore {
     //Customer Operations
 
     
-    @return the matching Product, or null if not found
+    /** @return the matching Product, or null if not found */
     
     public Product viewProductById(int productId) {
         Product product = catalogTable.search(productId);
@@ -141,7 +141,7 @@ public class ECommerceStore {
     }
 
     
-    @return true if added, false if not found, invalid quantity, or insufficient stock
+    /** @return true if added, false if not found, invalid quantity, or insufficient stock */
     
     public boolean addToCart(int productId, int quantity) {
         if (quantity <= 0) {
@@ -155,7 +155,7 @@ public class ECommerceStore {
     }
 
     
-    @return the created Order, or null if any validation fails
+    /** @return the created Order, or null if any validation fails */
     
     public Order checkout() {
         if (cart.isEmpty() || pendingOrders.isFull()) {
