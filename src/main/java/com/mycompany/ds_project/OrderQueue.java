@@ -1,4 +1,4 @@
-package com.mycompany.ds_project;
+package DSProject. src.main. java. com. mycompany .ds_project;
 
 /**
  * Fixed-capacity FIFO circular queue holding pending customer orders.
